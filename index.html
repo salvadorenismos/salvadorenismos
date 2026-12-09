@@ -1560,6 +1560,9 @@ function renderMercado(){
        =  a platform to stand on       C  the comal - bounces her high
        S  where she starts             d  a chucho patrols from here
        X  the top - flag and confetti  t  the torogoz, until she touches it
+       ~  water - a gap she jumps over
+       b  a breakable block - jump up into it from underneath
+       *  a star - she runs fast for a while
        .  empty air
 
    Holes are simply gaps in the bottom two rows. Everything else - the
@@ -1594,26 +1597,26 @@ const LEVELS=[
     {art:"piramide", x:122, y:10, h:6.2}
   ], movers:[]},
   {en:"The Beach", es:"La playa", rows:[
-    "................................................................................................XX..",
-    "................................................................................................XX..",
-    "................................................................................................XX..",
-    "................................................................................................XX..",
-    "..............................................................oooo...........................o..XX..",
-    "..........................................................o..======......................e..===.XX..",
-    ".....................................................................................o..===.....XX..",
-    "..........................ooo................................o...................e..===.........XX..",
-    ".........................##.................o.....o.....o....o.........####..o..===.............XX..",
-    "..S.ooo.....ooo..........##...d........................d...............####.===.................XX..",
-    "##################.......################.......###########..#####################################..",
-    "##################.......################.......###########..#####################################.."
+    "....................................................................................................................XX..",
+    "....................................................................................................................XX..",
+    "....................................................................................................................XX..",
+    "....................................................................................................................XX..",
+    ".........................................................................................................t..........XX..",
+    "........................................................................................................====........XX..",
+    "..........oo............................................o.............................oo............................XX..",
+    "..........bb.........oo.................................bb............e.................e.................o.........XX..",
+    "....................====.............................................====...........====............====............XX..",
+    "..S..ooo........d...........*.........d.....................d.......................d.....*.........................XX..",
+    "######################~~######################~~######################~~######################~~########################",
+    "######################~~######################~~######################~~######################~~########################",
   ], scenery:[
-    {art:"casa_hamaca", x:26, y:10, h:2.7},
-    {art:"iglesia", x:72, y:10, h:4},
-    {art:"piramide", x:97, y:10, h:6.2}
+    {art:"maquilishuat", x:14, y:10, h:3.4},
+    {art:"maquilishuat", x:64, y:10, h:3.2},
+    {art:"casa_hamaca", x:34, y:10, h:2.7},
+    {art:"piramide", x:100, y:10, h:6.2}
   ], movers:[
-    {c:17, r:8, w:3, dx:6, dy:0, period:420},
-    {c:40, r:9, w:3, dx:6, dy:0, period:420},
-    {c:59, r:9, w:2, dx:0, dy:-3, period:230}
+    {c:43, r:9, w:3, dx:6, dy:0, period:420},
+    {c:93, r:9, w:3, dx:5, dy:0, period:380}
   ]},
   {en:"The Volcano", es:"El volcán", rows:[
     ".....................................................................................................XX..",
@@ -1672,7 +1675,7 @@ function levelBest(n){
 function loadLevel(n){
   cur=n;
   const L=LEVELS[n];
-  LEVEL=L.rows; LROWS=LEVEL.length; LCOLS=LEVEL[0].length; LW=LCOLS*T;
+  LEVEL=L.rows.slice(); LROWS=LEVEL.length; LCOLS=LEVEL[0].length; LW=LCOLS*T;
   SCENERY=L.scenery;
   /* the flag rises out of the top of the pirámide: its base starts a little
      way down inside it and comes up to the apex */
@@ -1740,7 +1743,7 @@ function tileAt(c,r){
   if(r<0||r>=LROWS||c<0||c>=LCOLS) return ".";
   return LEVEL[r][c];
 }
-function solidAt(c,r){ const t=tileAt(c,r); return t==="#"||t==="="; }
+function solidAt(c,r){ const t=tileAt(c,r); return t==="#"||t==="="||t==="b"; }
 function gridHits(x,y,w,h){
   if(x<0||x+w>LW) return true;                       /* the walls at either end */
   const c0=Math.floor(x/T), c1=Math.floor((x+w-1)/T);
@@ -1784,7 +1787,7 @@ function blit(g,name,cx,baseY,hPx,flip){
 
 function newGame(){
   const g={x:0,y:0,vx:0,vy:0,face:1,onGround:0,coyote:0,buffer:0,cut:0,jumps:0,
-    cam:0,score:0,pupusas:[],dogs:[],won:0,dead:0,t:0,comal:0,win:null};
+    cam:0,score:0,pupusas:[],dogs:[],won:0,dead:0,t:0,comal:0,win:null,star:0};
   for(let r=0;r<LROWS;r++) for(let c=0;c<LCOLS;c++){
     const t=LEVEL[r][c];
     if(t==="S"){ g.x=c*T+(T-PW)/2; g.y=r*T+T-PH; }
@@ -1799,19 +1802,28 @@ function newGame(){
   return g;
 }
 
+/* Change one square of the picture - used when a block breaks or a star is taken. */
+function setTile(c,r,ch){ LEVEL[r]=LEVEL[r].slice(0,c)+ch+LEVEL[r].slice(c+1) }
+/* Jump up into a breakable block from underneath and it breaks. */
+function breakAbove(g){
+  const r=Math.floor(g.y/T), c0=Math.floor(g.x/T), c1=Math.floor((g.x+PW-1)/T);
+  for(let c=c0;c<=c1;c++) if(tileAt(c,r)==="b"){ setTile(c,r,"."); tone(196,.06,"square",.06); buzz(8) }
+}
 function gameStep(){
   const g=game; g.t++;
   if(g.won){ g.wt++; return }
+  if(g.star>0) g.star--;
+  const sp=g.star>0 ? 1.6 : 1;          /* the star makes her run faster */
 
   /* ---- the moving platforms, and anyone standing on one ---- */
   moversStep(); carryHer();
 
   /* ---- her ---- */
   const left=keys.left, right=keys.right;
-  if(left&&!right){ g.vx-=RUN; g.face=-1 }
-  else if(right&&!left){ g.vx+=RUN; g.face=1 }
+  if(left&&!right){ g.vx-=RUN*sp; g.face=-1 }
+  else if(right&&!left){ g.vx+=RUN*sp; g.face=1 }
   else g.vx*=FRICT;
-  if(g.vx>MAXRUN) g.vx=MAXRUN; if(g.vx<-MAXRUN) g.vx=-MAXRUN;
+  if(g.vx>MAXRUN*sp) g.vx=MAXRUN*sp; if(g.vx<-MAXRUN*sp) g.vx=-MAXRUN*sp;
   if(Math.abs(g.vx)<.06) g.vx=0;
 
   if(g.buffer>0) g.buffer--;
@@ -1860,7 +1872,7 @@ function gameStep(){
   if(hits(g.x,g.y,PW,PH)){
     const m=moverHit(g.x,g.y,PW,PH), onMover = m && !gridHits(g.x,g.y,PW,PH);
     if(g.vy>0) g.y = onMover ? m.y-PH : Math.floor((g.y+PH)/T)*T-PH;
-    else g.y = onMover ? m.y+m.h : Math.floor(g.y/T)*T+T;
+    else { breakAbove(g); g.y = onMover ? m.y+m.h : Math.floor(g.y/T)*T+T; }
     g.vy=0;
   }
   /* Whether she is standing on something is a separate question, asked with
@@ -1895,6 +1907,12 @@ function gameStep(){
       tone(392,.07,"square",.07); setTimeout(function(){tone(784,.12,"square",.07)},60);
       buzz(14);
     }
+  }
+
+  /* ---- stars: take it and she runs fast for a while ---- */
+  for(let r=r0;r<=r1;r++) for(let c=c0;c<=c1;c++){
+    if(tileAt(c,r)==="*"){ setTile(c,r,"."); g.star=420;
+      tone(1046,.09,"square",.07); setTimeout(function(){tone(1568,.12,"square",.06)},70); }
   }
 
   /* ---- pupusas ---- */
@@ -2029,9 +2047,20 @@ function gameDraw(){
   const cFrom=Math.floor(cam/T), cTo=Math.ceil((cam+VW)/T);
   for(let r=0;r<LROWS;r++) for(let c=cFrom;c<=cTo;c++){
     const t=tileAt(c,r);
-    if(t!=="#"&&t!=="=") continue;
+    if(t!=="#"&&t!=="="&&t!=="b"&&t!=="~"&&t!=="*") continue;
     const px=c*T-cam, py=r*T;
-    if(t==="="){
+    if(t==="~"){
+      x.fillStyle="#2B8DD6"; x.fillRect(px,py,T,T);
+      x.fillStyle="#7CC8F2";
+      x.fillRect(px+((g.t*.5+c*9)%T)*.6, py+5, 8, 3);
+      x.fillRect(px+((g.t*.5+c*9+12)%T)*.6, py+14, 8, 3);
+    } else if(t==="*"){
+      blit(x,"estrella", px+T/2, py+T-3+Math.sin((g.t+c*9)/10)*1.5, 18, 0);
+    } else if(t==="b"){
+      x.fillStyle="#C9622E"; x.fillRect(px,py,T,T);
+      x.fillStyle="#1A1428"; x.fillRect(px,py,T,2); x.fillRect(px,py+T-2,T,2);
+      x.fillRect(px+T/2,py,2,T/2); x.fillRect(px+4,py+T/2,2,T/2); x.fillRect(px+T-6,py+T/2,2,T/2);
+    } else if(t==="="){
       x.fillStyle="#F5B31B"; x.fillRect(px,py,T,T-8);
       x.fillStyle="#1A1428"; x.fillRect(px,py,T,3); x.fillRect(px,py+T-11,T,3);
     } else {
@@ -2113,6 +2142,8 @@ function gameDraw(){
   x.fillStyle="#FFF6E3"; x.font="700 15px Karla, sans-serif"; x.textBaseline="middle";
   x.fillText(g.score+" / "+g.total, 40, 22);
   x.textAlign="right"; x.fillText((cur+1)+" / "+LEVELS.length, VW-10, 22); x.textAlign="left";
+  if(g.star>0){ x.fillStyle="#F5B31B"; x.textAlign="center";
+    x.fillText("FAST! / ¡RÁPIDO!", VW/2, 22); x.textAlign="left"; }
 }
 
 /* ---------- a little cumbia, made of square waves ----------
