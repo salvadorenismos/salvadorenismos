@@ -1,10 +1,11 @@
 /* Service worker: keeps the app working with no signal.
    Bump CACHE when you publish changes, so phones pick them up. */
-const CACHE = "salvadorenismos-v37";
+const CACHE = "salvadorenismos-v39";
 const ASSETS = [
   "./",
   "index.html",
   "backdrop.png",
+  "backdrop_playa.png",
   "manifest.webmanifest",
   "icons/favicon.png",
   "icons/apple-touch-icon.png",
