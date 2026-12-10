@@ -1614,11 +1614,11 @@ const LEVELS=[
     ".....................................................................................................................XXX......",
     ".....................................................................................................................XXX......",
     ".................................................ooo.................................................................XXX......",
-    ".....................................................................................................................XXX......",
+    "....................................................................................................................oXXXo.....",
     "................ooo.......................................o..o..o..o......oooo..........ooo...........................##......",
-    "..........bb....ppp.............pppp..ooo.................................====......bb..ppp.........oooooooo.........####.....",
-    "................ppp.............pppp..===...............................................ppp.........................######....",
-    "..S.ooo.....d...ppp.......f...e.pppp......d.oo....C.........................d...f...d...ppp....e...................########...",
+    "..........bb....ppp.............pppp..ooo.................................====......bb..ppp.........oooooooo........o####o....",
+    "................ppp.............pppp..===...............................................ppp........................o######o...",
+    "..S.ooo.....d...ppp.......f...o.pppp......d.oo....C.........................d...f...d...ppp....o...................########...",
     "##########################~~############################~~~~~~~~~~~~~~##########~~##############~~~~~~~~~~~~~~################",
     "##########################~~############################~~~~~~~~~~~~~~##########~~##############~~~~~~~~~~~~~~################"
   ], scenery:[
@@ -1636,7 +1636,7 @@ const LEVELS=[
     {c:94, r:9, w:4, dx:12, dy:0, period:600, art:"lancha"}
   ], flyers:[
     {art:"torogoces", y:1.6, every:600, span:220}
-  ]},
+  ], tip:{en:"On this level, jump over the chicken or land on top of it.", es:"Saltá sobre la gallina india o caéle encima."}},
   {en:"The Volcano", es:"El volcán", rows:[
     ".....................................................................................................XX..",
     "..........................................................o..o.......................................XX..",
@@ -2360,6 +2360,7 @@ function juego(screen, lvl){
       return '<button class="chip" data-lv="'+i+'" aria-pressed="'+(i===top)+'"'+(lock?' disabled':'')+'>'+
         (i+1)+' · '+(lock?'Locked/Bloqueado':esc(L.en)+'/'+esc(L.es))+(b?' · '+b:'')+'</button>';
     }).join("")+'</div>'+
+    (LEVELS[top].tip ? '<p class="rise" style="margin:0 0 14px;font-size:15px;font-weight:700">'+bi(LEVELS[top].tip.en,LEVELS[top].tip.es)+'</p>' : '')+
     '<div class="panel rise" style="padding:12px 14px">'+
       '<p style="margin:0 0 8px;font-size:14.5px"><b>Arrow keys</b> ← → to walk, '+
       '<b>space bar</b> to jump. Tap it <b>twice</b> for a second jump in the air. On a phone, use the buttons.</p>'+
@@ -2387,8 +2388,8 @@ function juego(screen, lvl){
 }
 
 /* ============ SHELL ============ */
-const TABS=[["palabras","Words/Palabras"],["vos","Vos"],["practica","Practice/Práctica"],
-  ["mercado","Market/Mercado"],["juego","Pupusa Game/Juego de pupusas"]];
+const TABS=[["palabras","Glossary/Glosario"],["vos","Voseo"],["practica","Practice/Práctica"],
+  ["mercado","Market Game/Juego de mercado"],["juego","Pupusa Game/Juego de pupusas"]];
 /* The menu lists Home (the front page) and then every section. */
 const MENU=[["bienvenidos","Home/Bienvenidos"]].concat(TABS);
 function renderMenu(){
