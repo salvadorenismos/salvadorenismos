@@ -49,7 +49,7 @@
     background-size:16px 16px;background-position:0 0,8px 8px;
   }
   #bg{position:fixed;inset:0;background:#FFF6E3;z-index:-2}
-  #app{max-width:560px;margin:0 auto;padding:0 14px 96px;min-height:100vh;position:relative;z-index:1}
+  #app{max-width:560px;margin:0 auto;padding:0 14px 40px;min-height:100vh;position:relative;z-index:1}
   h1,h2,h3,.display{font-family:'Bricolage Grotesque','Karla',sans-serif;font-weight:800;letter-spacing:-.01em;line-height:1.08;margin:0}
   #fx{position:fixed;inset:0;pointer-events:none;z-index:99}
   .ico{display:block;image-rendering:pixelated;flex:none}
@@ -259,18 +259,16 @@
   .padbtn.jump{flex:1.6;background:var(--marigold);font-size:14px;letter-spacing:.04em}
   @media (pointer:coarse){ .pad{display:flex} }
 
-  /* ---------- tabs ---------- */
-  nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--blue);
-    border-top:var(--bd);padding-bottom:env(safe-area-inset-bottom);z-index:50}
-  nav button{flex:1;border:none;background:none;color:rgba(255,255,255,.6);padding:9px 2px 10px;
-    font-size:11.5px;font-weight:800;border-top:5px solid transparent;
-    display:flex;flex-direction:column;align-items:center;gap:4px;
-    transition:color .12s steps(2),border-color .12s steps(2)}
-  nav button .ico{opacity:.55;transition:opacity .12s steps(2)}
-  nav button span{display:block;white-space:nowrap;line-height:1.25}
-  nav button .es{font-size:10px;font-weight:700;opacity:.8}
-  nav button[aria-current="true"]{color:var(--white);border-top-color:var(--marigold)}
-  nav button[aria-current="true"] .ico{opacity:1}
+  /* ---------- the section menu: one drop-down, at the top of every view ---------- */
+  #topbar{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:10px;
+    padding:10px 14px;background:var(--blue);border-bottom:var(--bd)}
+  #topbar .topbar-label{color:var(--white);font-size:12px;font-weight:800;letter-spacing:.06em;
+    text-transform:uppercase;white-space:nowrap}
+  #menu{flex:1;min-width:0;font:700 16px Karla,system-ui,sans-serif;color:var(--ink);
+    background:var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M0 0h12L6 8z' fill='%231A1428'/%3E%3C/svg%3E") no-repeat right 12px center/12px 8px;
+    border:var(--bd);box-shadow:var(--sh-sm);border-radius:0;padding:9px 36px 9px 12px;
+    appearance:none;-webkit-appearance:none;cursor:pointer}
+  #menu:focus-visible{outline:3px solid var(--marigold);outline-offset:3px}
 
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
@@ -297,13 +295,17 @@ img{image-rendering:pixelated}
 
 #front{display:block}
 body:not(.on-front) #front{display:none}
-body.on-front #app,body.on-front #tabs,body.on-front #bg,body.on-front #fx,body.on-front .about{display:none}
+body.on-front #app,body.on-front #bg,body.on-front #fx,body.on-front .about{display:none}
 body:not(.on-front) #app{padding-bottom:0}
-#foot{max-width:560px;margin:0 auto;padding:0 14px 96px;text-align:center;position:relative;z-index:1}
+#foot{max-width:560px;margin:0 auto;padding:0 14px 40px;text-align:center;position:relative;z-index:1}
 body.on-front #foot{max-width:none;padding:0 16px 40px}
 </style>
 
 <body class="on-front">
+<div id="topbar">
+<label class="topbar-label" for="menu">Go to / Ir a</label>
+<select id="menu" aria-label="Go to a section / Ir a una sección"></select>
+</div>
 <div id="bg"></div>
 <canvas id="fx"></canvas>
 <div id="front">
@@ -485,7 +487,6 @@ body.on-front #foot{max-width:none;padding:0 16px 40px}
   <p class="copy">Vos Salvadoreñismos © 2026 Angelica María López Cornejo Beltrán. Todos los derechos reservados.</p>
   <p class="copy">Issues, suggestions or corrections / Problemas, sugerencias o correcciones: <a href="mailto:salvadorenismos@gmail.com">salvadorenismos@gmail.com</a></p>
 </div>
-<nav id="tabs"></nav>
 
 <script>
 /* ==== DATA: built from words.csv + verbs.csv by build.py.
@@ -1626,7 +1627,7 @@ const LEVELS=[
     {art:"palmera", x:30, y:10, h:3.6},
     {art:"cocos", x:46, y:10, h:2.8},
     {art:"playa", x:73, y:10, h:2.2},
-    {art:"futbol", x:84.5, y:10, h:2.6},
+    {art:"futbol", x:22, y:10, h:2.1},
     {art:"puesto", x:16, y:10, h:3},
     {art:"puesto", x:88, y:10, h:3},
     {art:"volcan", x:116.67, y:10, h:6.7, fx:1.83}
@@ -2108,7 +2109,7 @@ function gameDraw(){
       x.fillRect(px+((g.t*.5+c*9)%T)*.6, py+5, 8, 3);
       x.fillRect(px+((g.t*.5+c*9+12)%T)*.6, py+14, 8, 3);
     } else if(t==="b"){
-      blit(x,"bloques", px+T/2, py+T, T, 0);
+      blit(x,"bloques", px+T/2, py+T, 32, 0);
     } else if(t==="="){
       x.fillStyle="#F5B31B"; x.fillRect(px,py,T,T-8);
       x.fillStyle="#1A1428"; x.fillRect(px,py,T,3); x.fillRect(px,py+T-11,T,3);
@@ -2388,18 +2389,18 @@ function juego(screen, lvl){
 /* ============ SHELL ============ */
 const TABS=[["palabras","Words/Palabras"],["vos","Vos"],["practica","Practice/Práctica"],
   ["mercado","Market/Mercado"],["juego","Pupusa Game/Juego de pupusas"]];
-function renderTabs(){
-  document.getElementById("tabs").innerHTML=TABS.map(function(t){
-    return '<button data-tab="'+t[0]+'" aria-current="'+(tab===t[0])+'">'+
-      t[1].split("/").map(function(s,i){return '<span class="'+(i?"es":"en")+'">'+s+'</span>'}).join("")+
-      '</button>'}).join("");
-  document.querySelectorAll("nav button").forEach(function(b){
-    b.onclick=function(){
-      if(tab===b.dataset.tab) return;
-      tap(); buzz(8); tab=b.dataset.tab; renderTabs(); render();
-      try{ history.replaceState(null,"","#"+tab) }catch(e){}
-    }});
+/* The menu lists Home (the front page) and then every section. */
+const MENU=[["bienvenidos","Home/Bienvenidos"]].concat(TABS);
+function renderMenu(){
+  document.getElementById("menu").innerHTML=MENU.map(function(t){
+    return '<option value="'+t[0]+'">'+t[1].split("/").join(" / ")+'</option>'}).join("");
 }
+/* Picking a section changes the address, and route() does the rest. The select
+   gives up focus so the arrow keys go back to the game, not to the menu. */
+document.getElementById("menu").onchange=function(e){
+  const sel=e.currentTarget; tap(); buzz(8); sel.blur();
+  location.hash="#"+sel.value;
+};
 function render(){
   /* The game owns a canvas, a keyboard and a loop of music. Leaving the tab
      has to put all three down, or it keeps running behind the glossary. */
@@ -2442,12 +2443,13 @@ function tabFromHash(){
 function route(){
   const t=tabFromHash();
   document.body.classList.toggle("on-front", !t);
+  document.getElementById("menu").value = t || "bienvenidos";
   if(!t){ gameStop(); return }
-  if(t!==tab){ tab=t; renderTabs(); }
+  tab=t;
   render();
 }
 addEventListener("hashchange",route);
-renderTabs();
+renderMenu();
 route();
 
 /* ============ INSTALL / OFFLINE ============ */
