@@ -150,6 +150,14 @@
     font-weight:700;box-shadow:var(--sh-sm);display:flex;align-items:center;gap:6px;
     transition:transform .08s steps(2),background .1s steps(2)}
   .chip:active{transform:translate(3px,3px);box-shadow:none}
+  /* Glossary pages: 15 entries at a time. */
+  .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;padding:14px 2px 6px}
+  .pager-note{width:100%;text-align:center;margin:0 0 4px;font-size:14px}
+  .pg{min-width:40px;border:var(--bd);background:var(--white);padding:8px 10px;font-size:14px;font-weight:700;
+    box-shadow:var(--sh-sm);transition:transform .08s steps(2),background .1s steps(2)}
+  .pg:active{transform:translate(3px,3px);box-shadow:none}
+  .pg.on{background:var(--marigold)}
+  .pg:disabled{opacity:.4;box-shadow:none;cursor:default}
   .chip[aria-pressed="true"]{background:var(--blue);color:var(--white)}
 
   /* ---------- entries ---------- */
@@ -1047,7 +1055,7 @@ const fanfare=function(){[523.25,659.25,783.99,1046.5,1318.5].forEach(function(f
 const buzz=function(ms){try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
 
 /* ============ STATE ============ */
-let tab="palabras", filter="todas", query="", saved=new Set(), quiz=null;
+let tab="palabras", filter="todas", query="", saved=new Set(), quiz=null, page=1;
 const view=document.getElementById("view");
 const esc=function(s){return String(s).replace(/[&<>"]/g,function(c){
   return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
@@ -1087,6 +1095,19 @@ function noteHTML(n){
     '<span class="c">Collapse/Cerrar</span></summary>'+
     '<div class="more-body">'+esc(n.slice(cut+1).trim())+'</div></details></div>';
 }
+/* Numbered pages under the glossary list. */
+function pagerHTML(pages){
+  let h='<nav class="pager" aria-label="Pages / Páginas">'+
+    '<p class="note pager-note">Page '+page+' of '+pages+' · Página '+page+' de '+pages+'</p>'+
+    '<button class="pg" data-p="'+(page-1)+'"'+(page<=1?' disabled':'')+'>‹ Prev/Anterior</button>';
+  for(let n=1;n<=pages;n++){
+    h+='<button class="pg'+(n===page?' on':'')+'" data-p="'+n+'" aria-label="Page '+n+' / Página '+n+'"'+
+      (n===page?' aria-current="page"':'')+'>'+n+'</button>';
+  }
+  h+='<button class="pg" data-p="'+(page+1)+'"'+(page>=pages?' disabled':'')+'>Next/Siguiente ›</button>';
+  return h+'</nav>';
+}
+
 function renderPalabras(){
   const q=query.trim().toLowerCase();
   const list=WORDS.filter(function(x){
@@ -1096,6 +1117,9 @@ function renderPalabras(){
     return (x.w+" "+x.g+" "+(x.ex||"")+" "+(x.exen||"")).toLowerCase().indexOf(q)>-1;
   });
   list.sort(function(a,b){return NAMESORT.compare(a.w,b.w)});
+  const PER=15, pages=Math.max(1,Math.ceil(list.length/PER));
+  if(page>pages) page=pages;
+  const shown=list.slice((page-1)*PER,page*PER);
   const chips=[["todas","All/Todas"],["caliche","Caliche"],["comida","Food/Comida"],
     ["nawat","Nawat roots"],["frase","Phrases/Frases"],["familia","Family/Familia"],["casa","House/Casa"],
     ["naturaleza","Nature/Naturaleza"],["calle","Street/En la calle"],["fiestas","Festivals/Fiestas y leyendas"],["cultura","Culture/Cultura"],
@@ -1112,7 +1136,7 @@ function renderPalabras(){
          "Estas palabras parecen conocidas, pero en El Salvador significan otra cosa. Lee la nota de cada una.")+'</p>':'')+
     '<p class="note" style="padding:6px 2px 12px">'+list.length+' of '+WORDS.length+
       ' entries. Tap the star to save one.</p>'+
-    (list.length?list.map(function(x,i){
+    (list.length?shown.map(function(x,i){
       return '<div class="entry rise" style="animation-delay:'+Math.min(i*24,320)+'ms">'+
         (x.art?'<div class="pic">'+icon(x.art,44)+'</div>':'')+
         '<div class="body">'+
@@ -1127,16 +1151,19 @@ function renderPalabras(){
           '" aria-label="Save '+esc(x.w)+'">'+icon("estrella",24)+'</button>'+
       '</div>'}).join("")
       :'<div class="empty rise">'+
-       '<p>Nothing matches that yet.<br>Try a shorter search, or clear the filter.</p></div>');
+       '<p>Nothing matches that yet.<br>Try a shorter search, or clear the filter.</p></div>')+
+    (list.length>PER?pagerHTML(pages):'');
 
   const input=document.getElementById("q");
   input.oninput=function(e){
-    query=e.target.value; const p=e.target.selectionStart;
+    query=e.target.value; page=1; const p=e.target.selectionStart;
     renderPalabras();
     const n=document.getElementById("q"); n.focus(); n.setSelectionRange(p,p);
   };
   view.querySelectorAll("[data-f]").forEach(function(b){
-    b.onclick=function(){tap();buzz(8);filter=b.dataset.f;renderPalabras()}});
+    b.onclick=function(){tap();buzz(8);filter=b.dataset.f;page=1;renderPalabras()}});
+  view.querySelectorAll("[data-p]").forEach(function(b){
+    b.onclick=function(){tap();page=+b.dataset.p;renderPalabras();view.scrollIntoView({behavior:"smooth",block:"start"})}});
   view.querySelectorAll("[data-s]").forEach(function(b){
     b.onclick=function(){
       const id=b.dataset.s, adding=!saved.has(id);
