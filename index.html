@@ -309,6 +309,33 @@ body.on-front #app,body.on-front #bg,body.on-front #fx,body.on-front .about{disp
 body:not(.on-front) #app{padding-bottom:0}
 #foot{max-width:560px;margin:0 auto;padding:0 14px 40px;text-align:center;position:relative;z-index:1}
 body.on-front #foot{max-width:none;padding:0 16px 40px}
+
+  /* Indigenous Roots page (#raices): a long reading page, styled like the rest of the app. */
+  .rt-hero{background:var(--blue);color:var(--white);border:var(--bd);box-shadow:var(--sh);padding:20px 18px 18px;margin:4px 0 20px}
+  .rt-hero h1{color:var(--white);font-size:clamp(26px,6.4vw,36px);line-height:1.12;margin:0 0 12px}
+  .rt-sub{margin:0;font-size:18px;line-height:1.4;font-weight:700;color:var(--marigold)}
+  .rt-sec{background:var(--white);border:var(--bd);box-shadow:var(--sh);padding:18px 16px 4px;margin-bottom:20px}
+  .rt-sec h2{font-size:23px;line-height:1.2;color:var(--blue);margin:0 0 14px;padding-bottom:10px;border-bottom:3px solid var(--marigold)}
+  .rt-sec h3{font-size:18.5px;line-height:1.25;color:var(--ink);margin:26px 0 10px;padding-left:10px;border-left:6px solid var(--achiote)}
+  .rt-sec p{font-size:16px;line-height:1.6;margin:0 0 13px}
+  .rt-sec ul{margin:0 0 16px;padding-left:22px}
+  .rt-sec li{margin-bottom:9px;line-height:1.55}
+  .rt-sec a{color:var(--blue);font-weight:700;text-decoration-thickness:2px;text-underline-offset:3px;overflow-wrap:anywhere}
+  .rt-fact{background:var(--marigold);border:var(--bd);box-shadow:var(--sh-sm);padding:14px 14px 4px;margin:8px 0 18px}
+  .rt-fact p{font-weight:700}
+  .rt-fact a{color:var(--ink)}
+  .rt-key{background:var(--blue);border:var(--bd);box-shadow:var(--sh);padding:14px 14px 4px;margin:10px 0 18px;color:var(--paper)}
+  .rt-key p{color:var(--paper);font-weight:700}
+  .rt-key li{color:var(--paper)}
+  .rt-key b{color:var(--marigold)}
+
+  /* Back to top: a square pixel arrow, shown only after the reader scrolls down. */
+  .totop{position:fixed;right:14px;bottom:18px;z-index:60;width:52px;height:52px;padding:0;
+    display:flex;align-items:center;justify-content:center;background:var(--marigold);color:var(--ink);
+    border:var(--bd);box-shadow:var(--sh-sm);border-radius:0;cursor:pointer}
+  .totop[hidden]{display:none}
+  .totop svg{width:26px;height:26px;display:block}
+  .totop:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
 </style>
 
 <body class="on-front">
@@ -396,6 +423,13 @@ body.on-front #foot{max-width:none;padding:0 16px 40px}
 <span style="display: flex; flex-direction: column; gap: 4px">
 <span style="font-family: 'Bricolage Grotesque', Karla, sans-serif; font-weight: 800; letter-spacing: -0.01em; font-size: 22px; line-height: 1.15; color: #0F47AF">Learn how vos works</span>
 <span style="font-size: 16px; line-height: 1.45">The rules and verb forms, explained in English.</span>
+</span>
+</a>
+<a class="press" href="./#raices" style="flex: 1 1 260px; box-sizing: border-box; display: flex; gap: 18px; align-items: center; background: #FFFFFF; color: #1A1428; border: 3px solid #1A1428; box-shadow: 5px 5px 0 #1A1428; padding: 18px 20px; text-decoration: none">
+<img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiBzaGFwZS1yZW5kZXJpbmc9ImNyaXNwRWRnZXMiPjxyZWN0IHg9IjEzIiB5PSI2IiB3aWR0aD0iMTQiIGhlaWdodD0iMSIgZmlsbD0iI2VjZWFmMiIvPjxyZWN0IHg9IjEzIiB5PSI3IiB3aWR0aD0iMTQiIGhlaWdodD0iMSIgZmlsbD0iI2VjZWFmMiIvPjxyZWN0IHg9IjEzIiB5PSI4IiB3aWR0aD0iMiIgaGVpZ2h0PSIxIiBmaWxsPSIjZWNlYWYyIi8+PHJlY3QgeD0iMTUiIHk9IjgiIHdpZHRoPSIxMCIgaGVpZ2h0PSIxIiBmaWxsPSIjMTQxNTIyIi8+PHJlY3QgeD0iMjUiIHk9IjgiIHdpZHRoPSIyIiBoZWlnaHQ9IjEiIGZpbGw9IiNlY2VhZjIiLz48cmVjdCB4PSIxMyIgeT0iOSIgd2lkdGg9IjIiIGhlaWdodD0iMSIgZmlsbD0iI2VjZWFmMiIvPjxyZWN0IHg9IjE1IiB5PSI5IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjMTQxNTIyIi8+PHJlY3QgeD0iMTYiIHk9IjkiIHdpZHRoPSI4IiBoZWlnaHQ9IjEiIGZpbGw9IiNhY2E2ODQiLz48cmVjdCB4PSIyNCIgeT0iOSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iIzE0MTUyMiIvPjxyZWN0IHg9IjI1IiB5PSI5IiB3aWR0aD0iMiIgaGVpZ2h0PSIxIiBmaWxsPSIjZWNlYWYyIi8+PHJlY3QgeD0iMTMiIHk9IjEwIiB3aWR0aD0iMiIgaGVpZ2h0PSIxIiBmaWxsPSIjZWNlYWYyIi8+PHJlY3QgeD0iMTUiIHk9IjEwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjMTQxNTIyIi8+PHJlY3QgeD0iMTYiIHk9IjEwIiB3aWR0aD0iOCIgaGVpZ2h0PSIxIiBmaWxsPSIjYWNhNjg0Ii8+PHJlY3QgeD0iMjQiIHk9IjEwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjMTQxNTIyIi8+PHJlY3QgeD0iMjUiIHk9IjEwIiB3aWR0aD0iMiIgaGVpZ2h0PSIxIiBmaWxsPSIjZWNlYWYyIi8+PHJlY3QgeD0iMTMiIHk9IjExIiB3aWR0aD0iMiIgaGVpZ2h0PSIxIiBmaWxsPSIjZWNlYWYyIi8+PHJlY3QgeD0iMTUiIHk9IjExIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjMTQxNTIyIi8+PHJlY3QgeD0iMTYiIHk9IjExIiB3aWR0aD0iOCIgaGVpZ2h0PSIxIiBmaWxsPSIjYWNhNjg0Ii8+PHJlY3QgeD0iMjQiIHk9IjExIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjMTQxNTIyIi8+PHJlY3QgeD0iMjUiIHk9IjExIiB3aWR0aD0iMiIgaGVpZ2h0PSIxIiBmaWxsPSIjZWNlYWYyIi8+PHJlY3QgeD0iMTMiIHk9IjEyIiB3aWR0aD0iMiIgaGVpZ2h0PSIxIiBmaWxsPSIjZWNlYWYyIi8+PHJlY3QgeD0iMTUiIHk9IjEyIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjMTQxNTIyIi8+PHJlY3QgeD0iMTYiIHk9IjEyIiB3aWR0aD0iMiIgaGVpZ2h0PSIxIiBmaWxsPSIjYWNhNjg0Ii8+PHJlY3QgeD0iMTgiIHk9IjEyIiB3aWR0aD0iNCIgaGVpZ2h0PSIxIiBmaWxsPSIjNWM1ODRhIi8+PHJlY3QgeD0iMjIiIHk9IjEyIiB3aWR0aD0iMiIgaGVpZ2h0PSIxIiBmaWxsPSIjYWNhNjg0Ii8+PHJlY3QgeD0iMjQiIHk9IjEyIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjMTQxNTIyIi8+PHJlY3QgeD0iMjUiIHk9IjEyIiB3aWR0aD0iMiIgaGVpZ2h0PSIxIiBmaWxsPSIjZWNlYWYyIi8+PHJlY3QgeD0iMTMiIHk9IjEzIiB3aWR0aD0iMiIgaGVpZ2h0PSIxIiBmaWxsPSIjZWNlYWYyIi8+PHJlY3QgeD0iMTUiIHk9IjEzIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjMTQxNTIyIi8+PHJlY3QgeD0iMTYiIHk9IjEzIiB3aWR0aD0iOCIgaGVpZ2h0PSIxIiBmaWxsPSIjYWNhNjg0Ii8+PHJlY3QgeD0iMjQiIHk9IjEzIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjMTQxNTIyIi8+PHJlY3QgeD0iMjUiIHk9IjEzIiB3aWR0aD0iMiIgaGVpZ2h0PSIxIiBmaWxsPSIjZWNlYWYyIi8+PHJlY3QgeD0iMTMiIHk9IjE0IiB3aWR0aD0iMiIgaGVpZ2h0PSIxIiBmaWxsPSIjZWNlYWYyIi8+PHJlY3QgeD0iMTUiIHk9IjE0IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjMTQxNTIyIi8+PHJlY3QgeD0iMTYiIHk9IjE0IiB3aWR0aD0iMiIgaGVpZ2h0PSIxIiBmaWxsPSIjYWNhNjg0Ii8+PHJlY3QgeD0iMTgiIHk9IjE0IiB3aWR0aD0iNCIgaGVpZ2h0PSIxIiBmaWxsPSIjNWM1ODRhIi8+PHJlY3QgeD0iMjIiIHk9IjE0IiB3aWR0aD0iMiIgaGVpZ2h0PSIxIiBmaWxsPSIjYWNhNjg0Ii8+PHJlY3QgeD0iMjQiIHk9IjE0IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjMTQxNTIyIi8+PHJlY3QgeD0iMjUiIHk9IjE0IiB3aWR0aD0iMiIgaGVpZ2h0PSIxIiBmaWxsPSIjZWNlYWYyIi8+PHJlY3QgeD0iMTAiIHk9IjE1IiB3aWR0aD0iNSIgaGVpZ2h0PSIxIiBmaWxsPSIjZWNlYWYyIi8+PHJlY3QgeD0iMTUiIHk9IjE1IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjMTQxNTIyIi8+PHJlY3QgeD0iMTYiIHk9IjE1IiB3aWR0aD0iMiIgaGVpZ2h0PSIxIiBmaWxsPSIjNWM1ODRhIi8+PHJlY3QgeD0iMTgiIHk9IjE1IiB3aWR0aD0iNCIgaGVpZ2h0PSIxIiBmaWxsPSIjYWNhNjg0Ii8+PHJlY3QgeD0iMjIiIHk9IjE1IiB3aWR0aD0iMiIgaGVpZ2h0PSIxIiBmaWxsPSIjNWM1ODRhIi8+PHJlY3QgeD0iMjQiIHk9IjE1IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjMTQxNTIyIi8+PHJlY3QgeD0iMjUiIHk9IjE1IiB3aWR0aD0iNSIgaGVpZ2h0PSIxIiBmaWxsPSIjZWNlYWYyIi8+PHJlY3QgeD0iMTAiIHk9IjE2IiB3aWR0aD0iNSIgaGVpZ2h0PSIxIiBmaWxsPSIjZWNlYWYyIi8+PHJlY3QgeD0iMTUiIHk9IjE2IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjMTQxNTIyIi8+PHJlY3QgeD0iMTYiIHk9IjE2IiB3aWR0aD0iOCIgaGVpZ2h0PSIxIiBmaWxsPSIjNWM1ODRhIi8+PHJlY3QgeD0iMjQiIHk9IjE2IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjMTQxNTIyIi8+PHJlY3QgeD0iMjUiIHk9IjE2IiB3aWR0aD0iNSIgaGVpZ2h0PSIxIiBmaWxsPSIjZWNlYWYyIi8+PHJlY3QgeD0iMTAiIHk9IjE3IiB3aWR0aD0iMiIgaGVpZ2h0PSIxIiBmaWxsPSIjZWNlYWYyIi8+PHJlY3QgeD0iMTIiIHk9IjE3IiB3aWR0aD0iNCIgaGVpZ2h0PSIxIiBmaWxsPSIjMTQxNTIyIi8+PHJlY3QgeD0iMTYiIHk9IjE3IiB3aWR0aD0iMiIgaGVpZ2h0PSIxIiBmaWxsPSIjNWM1ODRhIi8+PHJlY3QgeD0iMTgiIHk9IjE3IiB3aWR0aD0iNCIgaGVpZ2h0PSIxIiBmaWxsPSIjYWNhNjg0Ii8+PHJlY3QgeD0iMjIiIHk9IjE3IiB3aWR0aD0iMiIgaGVpZ2h0PSIxIiBmaWxsPSIjNWM1ODRhIi8+PHJlY3QgeD0iMjQiIHk9IjE3IiB3aWR0aD0iNCIgaGVpZ2h0PSIxIiBmaWxsPSIjMTQxNTIyIi8+PHJlY3QgeD0iMjgiIHk9IjE3IiB3aWR0aD0iMiIgaGVpZ2h0PSIxIiBmaWxsPSIjZWNlYWYyIi8+PHJlY3QgeD0iMTAiIHk9IjE4IiB3aWR0aD0iMiIgaGVpZ2h0PSIxIiBmaWxsPSIjZWNlYWYyIi8+PHJlY3QgeD0iMTIiIHk9IjE4IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjMTQxNTIyIi8+PHJlY3QgeD0iMTMiIHk9IjE4IiB3aWR0aD0iNSIgaGVpZ2h0PSIxIiBmaWxsPSIjYWNhNjg0Ii8+PHJlY3QgeD0iMTgiIHk9IjE4IiB3aWR0aD0iNCIgaGVpZ2h0PSIxIiBmaWxsPSIjNWM1ODRhIi8+PHJlY3QgeD0iMjIiIHk9IjE4IiB3aWR0aD0iNSIgaGVpZ2h0PSIxIiBmaWxsPSIjYWNhNjg0Ii8+PHJlY3QgeD0iMjciIHk9IjE4IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjMTQxNTIyIi8+PHJlY3QgeD0iMjgiIHk9IjE4IiB3aWR0aD0iMiIgaGVpZ2h0PSIxIiBmaWxsPSIjZWNlYWYyIi8+PHJlY3QgeD0iNyIgeT0iMTkiIHdpZHRoPSI1IiBoZWlnaHQ9IjEiIGZpbGw9IiNlY2VhZjIiLz48cmVjdCB4PSIxMiIgeT0iMTkiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiMxNDE1MjIiLz48cmVjdCB4PSIxMyIgeT0iMTkiIHdpZHRoPSI1IiBoZWlnaHQ9IjEiIGZpbGw9IiM4YTg1NzgiLz48cmVjdCB4PSIxOCIgeT0iMTkiIHdpZHRoPSI0IiBoZWlnaHQ9IjEiIGZpbGw9IiNhY2E2ODQiLz48cmVjdCB4PSIyMiIgeT0iMTkiIHdpZHRoPSI1IiBoZWlnaHQ9IjEiIGZpbGw9IiM4YTg1NzgiLz48cmVjdCB4PSIyNyIgeT0iMTkiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiMxNDE1MjIiLz48cmVjdCB4PSIyOCIgeT0iMTkiIHdpZHRoPSI1IiBoZWlnaHQ9IjEiIGZpbGw9IiNlY2VhZjIiLz48cmVjdCB4PSI3IiB5PSIyMCIgd2lkdGg9IjUiIGhlaWdodD0iMSIgZmlsbD0iI2VjZWFmMiIvPjxyZWN0IHg9IjEyIiB5PSIyMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iIzE0MTUyMiIvPjxyZWN0IHg9IjEzIiB5PSIyMCIgd2lkdGg9IjUiIGhlaWdodD0iMSIgZmlsbD0iIzhhODU3OCIvPjxyZWN0IHg9IjE4IiB5PSIyMCIgd2lkdGg9IjQiIGhlaWdodD0iMSIgZmlsbD0iIzVjNTg0YSIvPjxyZWN0IHg9IjIyIiB5PSIyMCIgd2lkdGg9IjUiIGhlaWdodD0iMSIgZmlsbD0iIzhhODU3OCIvPjxyZWN0IHg9IjI3IiB5PSIyMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iIzE0MTUyMiIvPjxyZWN0IHg9IjI4IiB5PSIyMCIgd2lkdGg9IjUiIGhlaWdodD0iMSIgZmlsbD0iI2VjZWFmMiIvPjxyZWN0IHg9IjciIHk9IjIxIiB3aWR0aD0iMiIgaGVpZ2h0PSIxIiBmaWxsPSIjZWNlYWYyIi8+PHJlY3QgeD0iOSIgeT0iMjEiIHdpZHRoPSI0IiBoZWlnaHQ9IjEiIGZpbGw9IiMxNDE1MjIiLz48cmVjdCB4PSIxMyIgeT0iMjEiIHdpZHRoPSI1IiBoZWlnaHQ9IjEiIGZpbGw9IiM4YTg1NzgiLz48cmVjdCB4PSIxOCIgeT0iMjEiIHdpZHRoPSI0IiBoZWlnaHQ9IjEiIGZpbGw9IiNhY2E2ODQiLz48cmVjdCB4PSIyMiIgeT0iMjEiIHdpZHRoPSI1IiBoZWlnaHQ9IjEiIGZpbGw9IiM4YTg1NzgiLz48cmVjdCB4PSIyNyIgeT0iMjEiIHdpZHRoPSI0IiBoZWlnaHQ9IjEiIGZpbGw9IiMxNDE1MjIiLz48cmVjdCB4PSIzMSIgeT0iMjEiIHdpZHRoPSIyIiBoZWlnaHQ9IjEiIGZpbGw9IiNlY2VhZjIiLz48cmVjdCB4PSI3IiB5PSIyMiIgd2lkdGg9IjIiIGhlaWdodD0iMSIgZmlsbD0iI2VjZWFmMiIvPjxyZWN0IHg9IjkiIHk9IjIyIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjMTQxNTIyIi8+PHJlY3QgeD0iMTAiIHk9IjIyIiB3aWR0aD0iOCIgaGVpZ2h0PSIxIiBmaWxsPSIjYWNhNjg0Ii8+PHJlY3QgeD0iMTgiIHk9IjIyIiB3aWR0aD0iNCIgaGVpZ2h0PSIxIiBmaWxsPSIjNWM1ODRhIi8+PHJlY3QgeD0iMjIiIHk9IjIyIiB3aWR0aD0iOCIgaGVpZ2h0PSIxIiBmaWxsPSIjYWNhNjg0Ii8+PHJlY3QgeD0iMzAiIHk9IjIyIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjMTQxNTIyIi8+PHJlY3QgeD0iMzEiIHk9IjIyIiB3aWR0aD0iMiIgaGVpZ2h0PSIxIiBmaWxsPSIjZWNlYWYyIi8+PHJlY3QgeD0iNCIgeT0iMjMiIHdpZHRoPSI1IiBoZWlnaHQ9IjEiIGZpbGw9IiNlY2VhZjIiLz48cmVjdCB4PSI5IiB5PSIyMyIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iIzE0MTUyMiIvPjxyZWN0IHg9IjEwIiB5PSIyMyIgd2lkdGg9IjgiIGhlaWdodD0iMSIgZmlsbD0iIzVjNTg0YSIvPjxyZWN0IHg9IjE4IiB5PSIyMyIgd2lkdGg9IjQiIGhlaWdodD0iMSIgZmlsbD0iI2FjYTY4NCIvPjxyZWN0IHg9IjIyIiB5PSIyMyIgd2lkdGg9IjgiIGhlaWdodD0iMSIgZmlsbD0iIzVjNTg0YSIvPjxyZWN0IHg9IjMwIiB5PSIyMyIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iIzE0MTUyMiIvPjxyZWN0IHg9IjMxIiB5PSIyMyIgd2lkdGg9IjUiIGhlaWdodD0iMSIgZmlsbD0iI2VjZWFmMiIvPjxyZWN0IHg9IjAiIHk9IjI0IiB3aWR0aD0iOSIgaGVpZ2h0PSIxIiBmaWxsPSIjZWNlYWYyIi8+PHJlY3QgeD0iOSIgeT0iMjQiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiMxNDE1MjIiLz48cmVjdCB4PSIxMCIgeT0iMjQiIHdpZHRoPSIyMCIgaGVpZ2h0PSIxIiBmaWxsPSIjNWM1ODRhIi8+PHJlY3QgeD0iMzAiIHk9IjI0IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjMTQxNTIyIi8+PHJlY3QgeD0iMzEiIHk9IjI0IiB3aWR0aD0iOSIgaGVpZ2h0PSIxIiBmaWxsPSIjZWNlYWYyIi8+PHJlY3QgeD0iMCIgeT0iMjUiIHdpZHRoPSI2IiBoZWlnaHQ9IjEiIGZpbGw9IiNlY2VhZjIiLz48cmVjdCB4PSI2IiB5PSIyNSIgd2lkdGg9IjQiIGhlaWdodD0iMSIgZmlsbD0iIzE0MTUyMiIvPjxyZWN0IHg9IjEwIiB5PSIyNSIgd2lkdGg9IjgiIGhlaWdodD0iMSIgZmlsbD0iIzVjNTg0YSIvPjxyZWN0IHg9IjE4IiB5PSIyNSIgd2lkdGg9IjQiIGhlaWdodD0iMSIgZmlsbD0iI2FjYTY4NCIvPjxyZWN0IHg9IjIyIiB5PSIyNSIgd2lkdGg9IjgiIGhlaWdodD0iMSIgZmlsbD0iIzVjNTg0YSIvPjxyZWN0IHg9IjMwIiB5PSIyNSIgd2lkdGg9IjQiIGhlaWdodD0iMSIgZmlsbD0iIzE0MTUyMiIvPjxyZWN0IHg9IjM0IiB5PSIyNSIgd2lkdGg9IjYiIGhlaWdodD0iMSIgZmlsbD0iI2VjZWFmMiIvPjxyZWN0IHg9IjAiIHk9IjI2IiB3aWR0aD0iNSIgaGVpZ2h0PSIxIiBmaWxsPSIjMTQxNTIyIi8+PHJlY3QgeD0iNSIgeT0iMjYiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNlY2VhZjIiLz48cmVjdCB4PSI2IiB5PSIyNiIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iIzE0MTUyMiIvPjxyZWN0IHg9IjciIHk9IjI2IiB3aWR0aD0iMTEiIGhlaWdodD0iMSIgZmlsbD0iI2FjYTY4NCIvPjxyZWN0IHg9IjE4IiB5PSIyNiIgd2lkdGg9IjQiIGhlaWdodD0iMSIgZmlsbD0iIzVjNTg0YSIvPjxyZWN0IHg9IjIyIiB5PSIyNiIgd2lkdGg9IjExIiBoZWlnaHQ9IjEiIGZpbGw9IiNhY2E2ODQiLz48cmVjdCB4PSIzMyIgeT0iMjYiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiMxNDE1MjIiLz48cmVjdCB4PSIzNCIgeT0iMjYiIHdpZHRoPSIyIiBoZWlnaHQ9IjEiIGZpbGw9IiNlY2VhZjIiLz48cmVjdCB4PSIzNiIgeT0iMjYiIHdpZHRoPSI0IiBoZWlnaHQ9IjEiIGZpbGw9IiMxNDE1MjIiLz48cmVjdCB4PSIwIiB5PSIyNyIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iIzE0MTUyMiIvPjxyZWN0IHg9IjEiIHk9IjI3IiB3aWR0aD0iMyIgaGVpZ2h0PSIxIiBmaWxsPSIjMmY2YjM2Ii8+PHJlY3QgeD0iNCIgeT0iMjciIHdpZHRoPSIzIiBoZWlnaHQ9IjEiIGZpbGw9IiMxNDE1MjIiLz48cmVjdCB4PSI3IiB5PSIyNyIgd2lkdGg9IjExIiBoZWlnaHQ9IjEiIGZpbGw9IiM4YTg1NzgiLz48cmVjdCB4PSIxOCIgeT0iMjciIHdpZHRoPSI0IiBoZWlnaHQ9IjEiIGZpbGw9IiNhY2E2ODQiLz48cmVjdCB4PSIyMiIgeT0iMjciIHdpZHRoPSIxMSIgaGVpZ2h0PSIxIiBmaWxsPSIjOGE4NTc4Ii8+PHJlY3QgeD0iMzMiIHk9IjI3IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjMTQxNTIyIi8+PHJlY3QgeD0iMzQiIHk9IjI3IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjZWNlYWYyIi8+PHJlY3QgeD0iMzUiIHk9IjI3IiB3aWR0aD0iMiIgaGVpZ2h0PSIxIiBmaWxsPSIjMTQxNTIyIi8+PHJlY3QgeD0iMzciIHk9IjI3IiB3aWR0aD0iMyIgaGVpZ2h0PSIxIiBmaWxsPSIjMmY2YjM2Ii8+PHJlY3QgeD0iMCIgeT0iMjgiIHdpZHRoPSI1IiBoZWlnaHQ9IjEiIGZpbGw9IiMyZjZiMzYiLz48cmVjdCB4PSI1IiB5PSIyOCIgd2lkdGg9IjIiIGhlaWdodD0iMSIgZmlsbD0iIzE0MTUyMiIvPjxyZWN0IHg9IjciIHk9IjI4IiB3aWR0aD0iMTEiIGhlaWdodD0iMSIgZmlsbD0iIzhhODU3OCIvPjxyZWN0IHg9IjE4IiB5PSIyOCIgd2lkdGg9IjQiIGhlaWdodD0iMSIgZmlsbD0iIzVjNTg0YSIvPjxyZWN0IHg9IjIyIiB5PSIyOCIgd2lkdGg9IjExIiBoZWlnaHQ9IjEiIGZpbGw9IiM4YTg1NzgiLz48cmVjdCB4PSIzMyIgeT0iMjgiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiMxNDE1MjIiLz48cmVjdCB4PSIzNCIgeT0iMjgiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNlY2VhZjIiLz48cmVjdCB4PSIzNSIgeT0iMjgiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiMxNDE1MjIiLz48cmVjdCB4PSIzNiIgeT0iMjgiIHdpZHRoPSI0IiBoZWlnaHQ9IjEiIGZpbGw9IiMyZjZiMzYiLz48cmVjdCB4PSIwIiB5PSIyOSIgd2lkdGg9IjUiIGhlaWdodD0iMSIgZmlsbD0iIzJmNmIzNiIvPjxyZWN0IHg9IjUiIHk9IjI5IiB3aWR0aD0iMiIgaGVpZ2h0PSIxIiBmaWxsPSIjMTQxNTIyIi8+PHJlY3QgeD0iNyIgeT0iMjkiIHdpZHRoPSIxMSIgaGVpZ2h0PSIxIiBmaWxsPSIjOGE4NTc4Ii8+PHJlY3QgeD0iMTgiIHk9IjI5IiB3aWR0aD0iNCIgaGVpZ2h0PSIxIiBmaWxsPSIjYWNhNjg0Ii8+PHJlY3QgeD0iMjIiIHk9IjI5IiB3aWR0aD0iMTEiIGhlaWdodD0iMSIgZmlsbD0iIzhhODU3OCIvPjxyZWN0IHg9IjMzIiB5PSIyOSIgd2lkdGg9IjMiIGhlaWdodD0iMSIgZmlsbD0iIzE0MTUyMiIvPjxyZWN0IHg9IjM2IiB5PSIyOSIgd2lkdGg9IjQiIGhlaWdodD0iMSIgZmlsbD0iIzJmNmIzNiIvPjxyZWN0IHg9IjAiIHk9IjMwIiB3aWR0aD0iNSIgaGVpZ2h0PSIxIiBmaWxsPSIjMmY2YjM2Ii8+PHJlY3QgeD0iNSIgeT0iMzAiIHdpZHRoPSIxMyIgaGVpZ2h0PSIxIiBmaWxsPSIjYWNhNjg0Ii8+PHJlY3QgeD0iMTgiIHk9IjMwIiB3aWR0aD0iNCIgaGVpZ2h0PSIxIiBmaWxsPSIjNWM1ODRhIi8+PHJlY3QgeD0iMjIiIHk9IjMwIiB3aWR0aD0iMTQiIGhlaWdodD0iMSIgZmlsbD0iI2FjYTY4NCIvPjxyZWN0IHg9IjM2IiB5PSIzMCIgd2lkdGg9IjQiIGhlaWdodD0iMSIgZmlsbD0iIzJmNmIzNiIvPjxyZWN0IHg9IjAiIHk9IjMxIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjMTQxNTIyIi8+PHJlY3QgeD0iMSIgeT0iMzEiIHdpZHRoPSIzIiBoZWlnaHQ9IjEiIGZpbGw9IiMyZjZiMzYiLz48cmVjdCB4PSI0IiB5PSIzMSIgd2lkdGg9IjUiIGhlaWdodD0iMSIgZmlsbD0iIzRmOWM1MyIvPjxyZWN0IHg9IjkiIHk9IjMxIiB3aWR0aD0iOSIgaGVpZ2h0PSIxIiBmaWxsPSIjNWM1ODRhIi8+PHJlY3QgeD0iMTgiIHk9IjMxIiB3aWR0aD0iNCIgaGVpZ2h0PSIxIiBmaWxsPSIjYWNhNjg0Ii8+PHJlY3QgeD0iMjIiIHk9IjMxIiB3aWR0aD0iMTAiIGhlaWdodD0iMSIgZmlsbD0iIzVjNTg0YSIvPjxyZWN0IHg9IjMyIiB5PSIzMSIgd2lkdGg9IjUiIGhlaWdodD0iMSIgZmlsbD0iIzRmOWM1MyIvPjxyZWN0IHg9IjM3IiB5PSIzMSIgd2lkdGg9IjMiIGhlaWdodD0iMSIgZmlsbD0iIzJmNmIzNiIvPjxyZWN0IHg9IjAiIHk9IjMyIiB3aWR0aD0iMiIgaGVpZ2h0PSIxIiBmaWxsPSIjMTQxNTIyIi8+PHJlY3QgeD0iMiIgeT0iMzIiIHdpZHRoPSI3IiBoZWlnaHQ9IjEiIGZpbGw9IiM0ZjljNTMiLz48cmVjdCB4PSI5IiB5PSIzMiIgd2lkdGg9IjIzIiBoZWlnaHQ9IjEiIGZpbGw9IiM1YzU4NGEiLz48cmVjdCB4PSIzMiIgeT0iMzIiIHdpZHRoPSI3IiBoZWlnaHQ9IjEiIGZpbGw9IiM0ZjljNTMiLz48cmVjdCB4PSIzOSIgeT0iMzIiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiMxNDE1MjIiLz48cmVjdCB4PSIwIiB5PSIzMyIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iI2VjZWFmMiIvPjxyZWN0IHg9IjEiIHk9IjMzIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjMTQxNTIyIi8+PHJlY3QgeD0iMiIgeT0iMzMiIHdpZHRoPSI3IiBoZWlnaHQ9IjEiIGZpbGw9IiM0ZjljNTMiLz48cmVjdCB4PSI5IiB5PSIzMyIgd2lkdGg9IjkiIGhlaWdodD0iMSIgZmlsbD0iIzVjNTg0YSIvPjxyZWN0IHg9IjE4IiB5PSIzMyIgd2lkdGg9IjQiIGhlaWdodD0iMSIgZmlsbD0iI2FjYTY4NCIvPjxyZWN0IHg9IjIyIiB5PSIzMyIgd2lkdGg9IjEwIiBoZWlnaHQ9IjEiIGZpbGw9IiM1YzU4NGEiLz48cmVjdCB4PSIzMiIgeT0iMzMiIHdpZHRoPSI3IiBoZWlnaHQ9IjEiIGZpbGw9IiM0ZjljNTMiLz48cmVjdCB4PSIzOSIgeT0iMzMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiMxNDE1MjIiLz48cmVjdCB4PSIwIiB5PSIzNCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iI2VjZWFmMiIvPjxyZWN0IHg9IjEiIHk9IjM0IiB3aWR0aD0iMzkiIGhlaWdodD0iMSIgZmlsbD0iIzE0MTUyMiIvPjxyZWN0IHg9IjAiIHk9IjM1IiB3aWR0aD0iNDAiIGhlaWdodD0iMSIgZmlsbD0iI2VjZWFmMiIvPjxyZWN0IHg9IjAiIHk9IjM2IiB3aWR0aD0iNDAiIGhlaWdodD0iMSIgZmlsbD0iI2VjZWFmMiIvPjwvc3ZnPg==" alt="" style="flex: none; width: 60px; height: 60px; object-fit: contain">
+<span style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: 'Bricolage Grotesque', Karla, sans-serif; font-weight: 800; letter-spacing: -0.01em; font-size: 22px; line-height: 1.15; color: #0F47AF">Indigenous Roots</span>
+<span style="font-size: 16px; line-height: 1.45">Exploring Nawat, Indigenous history, and the stories behind Salvadoran words.</span>
 </span>
 </a>
 <a class="press" href="./#practica" style="flex: 1 1 260px; box-sizing: border-box; display: flex; gap: 18px; align-items: center; background: #FFFFFF; color: #1A1428; border: 3px solid #1A1428; box-shadow: 5px 5px 0 #1A1428; padding: 18px 20px; text-decoration: none">
@@ -489,6 +523,275 @@ body.on-front #foot{max-width:none;padding:0 16px 40px}
     <button class="mute" id="mute">Turn Sound Off</button>
   </div>
   <div id="scene"></div>
+  <template id="raices">
+<header class="rt-hero rise">
+  <h1>Indigenous Roots of Salvadoran Language &amp; Culture</h1>
+  <p class="rt-sub">Exploring Nawat, Indigenous history, and the stories behind Salvadoran words.</p>
+</header>
+
+<section class="rt-sec">
+  <h2>Language Is a Living Connection to History</h2>
+  <p>Every language carries traces of the people who have spoken it: their histories, their relationships with the land, their food, their traditions, and the ways they understand the world.</p>
+  <p>In El Salvador, many familiar words, place names, and expressions have roots in Indigenous languages, particularly Nawat, the language historically spoken by Nahua communities in much of western and central El Salvador. These words have become woven into Salvadoran Spanish, passed from one generation to the next, sometimes long after their original meanings or linguistic origins have faded from everyday awareness.</p>
+  <p>This glossary explores those connections. Understanding where Salvadoran words come from is one way to learn more about the Indigenous peoples of El Salvador, the history of the region, and the cultural knowledge that continues to shape Salvadoran life.</p>
+  <p>To begin, it helps to understand a few closely related terms: Nawat, Nahua, Nahuatl, and Pipil. Although they are connected, they do not all mean the same thing.</p>
+</section>
+
+<section class="rt-sec">
+  <h2>Understanding the Names: Nawat, Nahua, Nahuatl &amp; Pipil</h2>
+  <p>These names can be confusing, especially for English-speaking readers encountering them for the first time. They refer to related languages, peoples, and historical traditions, but each has a distinct context.</p>
+
+  <h3>Nawat (also written Náhuat or Nahuat)</h3>
+  <p>Nawat is an Indigenous language of El Salvador. It belongs to the Uto-Aztecan language family, a large family of Indigenous languages spoken across parts of Mexico and the western United States.</p>
+  <p>Nawat is closely related to Nahuatl varieties spoken in Mexico, but it has its own history, vocabulary, pronunciation, and grammatical features. It is not simply Spanish with Indigenous words mixed in, nor is it merely an alternative spelling of Mexican Nahuatl.</p>
+  <p>One recognizable linguistic difference is the treatment of certain sounds. For example, the word for “water” is <i>at</i> in Nawat, compared with <i>atl</i> in Classical Nahuatl. This is one small illustration of how related languages can develop distinct characteristics over time.</p>
+  <p>Nawat has historically been spoken in western El Salvador, including communities such as Santo Domingo de Guzmán, Nahuizalco, Izalco, and Cuisnahuat. Today, it is critically endangered, and community members, educators, researchers, and language learners are working to preserve and revitalize it.</p>
+  <p>You may encounter several spellings of the language's name. Nawat and Náhuat are both used, with preferences varying among communities, writers, and scholars.</p>
+
+  <h3>Nahua</h3>
+  <p>Nahua refers to a broader group of related Indigenous peoples and their linguistic and cultural traditions.</p>
+  <p>Nahua peoples have lived in different parts of Mesoamerica, including central Mexico and areas of Central America. They share historical and linguistic connections, although their communities, identities, and traditions are not all identical.</p>
+  <p>The Nahua-speaking peoples of what is now El Salvador developed their own regional histories, societies, and cultural traditions. They were not simply an extension of the civilizations of central Mexico; they formed communities with their own identities and relationships to the land.</p>
+  <p>In El Salvador, the term Nahua is often used in connection with the Indigenous people historically associated with Nawat.</p>
+
+  <h3>Nahuatl</h3>
+  <p>Nahuatl is the name most commonly associated with the Nahuan languages spoken in Mexico, including Classical Nahuatl, the language associated with the Mexica (often called the Aztecs in English).</p>
+  <p>Classical Nahuatl was used in literature, poetry, historical records, administration, and religious life. Many surviving historical texts written in Nahuatl provide important insight into precolonial and colonial Mesoamerica.</p>
+  <p>Nawat and Nahuatl share a linguistic ancestry and many recognizable similarities, but they are distinct linguistic varieties. Many linguists treat Salvadoran Nawat as a distinct language rather than simply a dialect of Mexican Nahuatl.</p>
+
+  <div class="rt-key">
+    <p>A helpful way to remember the distinction is:</p>
+    <ul>
+      <li><b>Nahua:</b> A broad cultural and linguistic designation for related Indigenous peoples.</li>
+      <li><b>Nahuatl:</b> The name commonly used for related languages in Mexico, including Classical Nahuatl.</li>
+      <li><b>Nawat / Náhuat:</b> The Indigenous language historically spoken in El Salvador and still being revitalized today.</li>
+    </ul>
+  </div>
+  <p>These distinctions are useful starting points, although terminology can vary across academic works and community contexts.</p>
+
+  <h3>Pipil</h3>
+  <p>Pipil is a historical name widely used by outside scholars and in older publications to refer to the Nahua people of El Salvador and their language.</p>
+  <p>The word is related to the Nahua term <i>pilli</i>, whose meanings include “child” and “noble,” with the plural form <i>pipiltin</i>. The historical origins and application of the name Pipil are debated, and explanations of how it came to refer to Nahua communities in Central America differ.</p>
+  <p>Importantly, not everyone uses or identifies with the term <i>Pipil</i> in the same way. Some Indigenous speakers and community members prefer <i>Nahua</i> when referring to their people or broader cultural identity, and <i>Nawat</i> or <i>Náhuat</i> when referring to their language. <i>Pipil</i> remains common in linguistic and historical literature, but some people consider it an unwelcome label because of its possible origins as an outsider-given name.</p>
+  <p>One explanation connects <i>Pipil</i> to the Nahua word <i>pilli</i> (plural <i>pipiltin</i>), which can mean “child” as well as “noble.” According to a widely repeated interpretation, the name was used to suggest that the Nawat spoken in Central America sounded like a childish or inferior version of the Nahuatl spoken in central Mexico. This interpretation is disputed, however, and other scholars have suggested that the name may instead be connected to the meaning “noble.” Its precise origin and original connotations therefore remain uncertain.</p>
+  <p>For those who associate the name with the idea of a “childlike” or inferior language, it can evoke a history of outsiders judging Indigenous peoples and their languages as less sophisticated or less worthy of respect. These associations may be especially painful in the context of El Salvador's broader history of Indigenous marginalization, including the violence of 1932 and the subsequent pressures that contributed to people concealing their Indigenous identities and abandoning their ancestral languages.</p>
+  <p>Not everyone objects to the term <i>Pipil</i>, and some people use it as a familiar cultural, historical, or scholarly designation. The terminology is therefore best approached with care: when referring to a particular person, community, or language revitalization initiative, it is respectful to follow the name that the people involved use for themselves. Here, <i>Nawat</i> or <i>Náhuat</i> is used for the language unless a historical source or quotation uses another term.</p>
+  <p>When discussing Indigenous identity, it is best to respect the terminology people and communities use for themselves rather than assuming that one label is universally preferred.</p>
+</section>
+
+<section class="rt-sec">
+  <h2>A Brief History of Indigenous El Salvador</h2>
+  <p>Long before El Salvador became a Spanish-speaking country, the region was home to diverse Indigenous peoples with their own languages, political systems, agricultural practices, trade networks, spiritual traditions, and artistic expressions.</p>
+  <p>The territory now known as El Salvador was not culturally or linguistically uniform. Among the Indigenous peoples historically associated with the region were Nahua-Pipil communities, Lenca communities, Kakawira (also known as Cacaopera), and Maya Ch’orti’ and Poqomam communities, among others.</p>
+  <p>Nahua-speaking communities were particularly prominent in parts of western and central El Salvador. Their history was connected to the wider Mesoamerican world through migration, trade, cultural exchange, and shared linguistic traditions. However, the precise details of early migrations and the development of individual communities remain subjects of historical and archaeological study.</p>
+  <p>Indigenous life encompassed far more than language alone. Communities cultivated crops such as maize, beans, cacao, and squash; developed knowledge of local plants and ecosystems; created pottery and other crafts; and maintained oral traditions that transmitted histories, values, and understandings of the world.</p>
+</section>
+
+<section class="rt-sec">
+  <h2>The Indigenous Peoples of El Salvador Today</h2>
+  <p>Indigenous peoples are not merely part of El Salvador's ancient history. Nahua, Lenca, Kakawira, and Maya-descended communities continue to exist in El Salvador today, maintaining identities, community relationships, cultural practices, and connections to their ancestral lands.</p>
+  <p>Centuries of colonization, discrimination, migration, and language suppression have changed how these identities are expressed and recognized. Many Indigenous Salvadorans speak Spanish as their primary or only language, while others participate in cultural and linguistic revitalization. A loss of fluency in an ancestral language does not make someone less Indigenous.</p>
+
+  <div class="rt-fact">
+    <p>El Salvador's 2024 population census recorded 68,148 people who identified as belonging to an Indigenous people, approximately 1.1% of the population. Among those who identified with a named Indigenous group, the largest reported populations were Nahua-Pipil, Lenca, Kakawira, Maya Ch’orti’, and Maya Poqomam. The census also recorded smaller numbers of people identifying with other Indigenous backgrounds.</p>
+    <p><a href="https://censo2024.bcr.gob.sv/">https://censo2024.bcr.gob.sv/</a></p>
+  </div>
+
+  <p>The following communities are particularly important to understanding the country's Indigenous history and present-day cultural landscape.</p>
+
+  <h3>Nahua-Pipil</h3>
+  <p>The Nahua-Pipil people are historically associated with Nawat and are especially connected to western El Salvador, including communities in Sonsonate and Ahuachapán.</p>
+  <p>Nahua-Pipil communities have played a significant role in shaping Salvadoran language, place names, foodways, agricultural traditions, and cultural identity. Their influence can be found in the vocabulary of everyday Salvadoran Spanish, even among people who have never studied Nawat.</p>
+  <p>Today, Indigenous communities, teachers, cultural organizations, and language learners are working to preserve Nawat and strengthen its use among younger generations. These efforts include language instruction, documentation, and the transmission of oral traditions.</p>
+
+  <h3>Lenca</h3>
+  <p>The Lenca are an Indigenous people with a long history in eastern El Salvador and neighboring Honduras. Within El Salvador, Lenca communities have historically been associated with areas including Morazán, La Unión, San Miguel, and Usulután.</p>
+  <p>Lenca identity continues today, even though the traditional Lenca language varieties associated with El Salvador are no longer widely transmitted as everyday community languages.</p>
+  <p>The Salvadoran Lenca language is often referred to as Potón, although historical sources and linguistic classifications use several names. Its loss reflects the broader effects of colonization, language suppression, and generations of social pressure to speak Spanish.</p>
+  <p>Contemporary Lenca identity is not defined by language alone. Community memory, family histories, cultural knowledge, relationships to ancestral territories, and efforts to preserve Indigenous heritage remain important.</p>
+
+  <h3>Kakawira (Cacaopera)</h3>
+  <p>The Kakawira, also widely known as Cacaopera, are an Indigenous people historically associated with the department of Morazán in northeastern El Salvador.</p>
+  <p>The community has its own cultural history and traditions, including distinctive dances, music, and local practices. One example is the Baile de los Emplumados, a traditional dance associated with Cacaopera.</p>
+  <p>The Kakawira language, often called Cacaopera or Pisbi in different sources, is generally considered no longer to be transmitted as a living community language. Nevertheless, people continue to identify as Kakawira, and efforts to preserve cultural heritage and recover linguistic knowledge remain significant.</p>
+
+  <h3>Maya Ch’orti’</h3>
+  <p>The Maya Ch’orti’ people have historical roots in the eastern Maya region, including parts of what is now El Salvador, Guatemala, and Honduras.</p>
+  <p>Ch’orti’ is a Mayan language with a living speech community, particularly in neighboring Guatemala. In El Salvador, however, the language is generally considered no longer to be spoken as a continuing community language.</p>
+  <p>This distinction matters: the decline or disappearance of Ch’orti’ speech within El Salvador does not mean the Ch’orti’ people have disappeared. Maya-descended communities continue to identify with their heritage, and the broader Ch’orti’ cultural and linguistic tradition remains alive across the border.</p>
+
+  <h3>Maya Poqomam</h3>
+  <p>The Poqomam are another Maya people historically associated with parts of El Salvador and neighboring Guatemala.</p>
+  <p>Poqomam belongs to the Mayan language family and continues to be spoken in communities in Guatemala. Within El Salvador, however, the language is generally considered no longer to have an established community of speakers.</p>
+  <p>People who identify with Maya Poqomam heritage remain part of the country's contemporary Indigenous landscape. As with other communities, language loss should not be confused with the disappearance of identity or ancestry.</p>
+
+  <h3>Other Indigenous Identities</h3>
+  <p>The 2024 census also recorded smaller numbers of people identifying with Xinca, Mangue, Mixe, and Alagüilac backgrounds, as well as people identifying with other Indigenous groups.</p>
+  <p>These categories should be interpreted carefully. A census response records how someone identifies; it does not necessarily establish that a distinct historical community, ancestral language, or continuous local tradition survives in the same form today.</p>
+  <p>The Xinca, for example, have an Indigenous language and cultural history primarily associated with Guatemala, where language revitalization efforts have taken place. Mangue, also known as Chorotega in historical sources, refers to an Indigenous people and language associated with parts of Central America. Mixe languages are primarily associated with Indigenous communities in Mexico. Alagüilac is known from historical linguistic records relating to the region.</p>
+  <p>Their appearance in census self-identification data is a reminder that Salvadoran identity and ancestry can be diverse, shaped by historical movement, family connections, and contemporary understandings of belonging. It should not automatically be taken as evidence that every named group has a distinct, continuously established community within El Salvador.</p>
+</section>
+
+<section class="rt-sec">
+  <h2>Why These Communities Matter</h2>
+  <p>Together, these peoples demonstrate that El Salvador's Indigenous history cannot be reduced to a single group or language.</p>
+  <p>The survival of Indigenous identity has taken different forms. Some communities continue to revitalize ancestral languages; others maintain cultural traditions and community identity despite language loss. Some are connected to Indigenous communities across modern national borders, while others preserve distinctive local traditions.</p>
+  <p>Their histories are part of El Salvador's history, and their present-day experiences are part of the country's ongoing story.</p>
+</section>
+
+<section class="rt-sec">
+  <h2>Spanish Colonization and Cultural Change</h2>
+  <p>Spanish incursions into the region began in the early sixteenth century, followed by the conquest and colonization of Indigenous communities. Colonization brought profound changes through land dispossession, forced labor, religious conversion, new political systems, and the spread of Spanish.</p>
+  <p>Indigenous languages and cultural practices nevertheless endured. People continued to speak their languages, maintain community relationships, preserve knowledge, and adapt traditions under changing and often coercive circumstances.</p>
+  <p>Over generations, Spanish and Indigenous languages influenced one another. Indigenous vocabulary entered regional Spanish, especially in words associated with local plants, animals, foods, geography, and everyday life. These linguistic exchanges are part of the history behind many Salvadoran words still used today.</p>
+</section>
+
+<section class="rt-sec">
+  <h2>The Legacy of 1932</h2>
+  <p>One particularly devastating event in Salvadoran history was the 1932 uprising and the mass killing that followed, commonly known as La Matanza.</p>
+  <p>The violence disproportionately affected Indigenous and rural communities, particularly in western El Salvador. Its consequences extended beyond the immediate loss of life: fear of persecution led many people to conceal their Indigenous identities, avoid speaking Indigenous languages in public, or discontinue visible cultural practices.</p>
+  <p>The effects were complex and varied among families and communities, but the event contributed to the intergenerational loss of language and cultural transmission.</p>
+  <p>Understanding this history helps explain why Indigenous languages and identities may be less visible in public life than their historical influence would suggest. It also reminds us that the survival of Indigenous words in Salvadoran Spanish is not simply a matter of linguistic change. It is connected to generations of people who carried cultural knowledge forward under difficult circumstances.</p>
+</section>
+
+<section class="rt-sec">
+  <h2>Indigenous Languages: Which Ones Still Exist?</h2>
+  <p>Understanding the present-day status of Indigenous languages in El Salvador requires a distinction between a language that is still spoken by a community, one that is being revitalized, and one that is no longer transmitted as a living language but may survive through documentation, recordings, or remembered words.</p>
+
+  <div class="rt-fact">
+    <p>The 2024 census recorded 1,135 people reporting knowledge of Náhuat, 32 reporting Potón, and 24 reporting Pisbi (Cacaopera). These figures include people who have learned languages more recently, not only traditional native speakers. They therefore should not be interpreted as exact counts of fluent speakers or as proof that all three languages have the same level of vitality.</p>
+    <p><a href="https://scm.oas.org/pdfs/2025/CIDH/IA2024_5_SLV_EN.pdf">https://scm.oas.org/pdfs/2025/CIDH/IA2024_5_SLV_EN.pdf</a></p>
+  </div>
+
+  <h3>Nawat / Náhuat: A Living Language in Need of Revitalization</h3>
+  <p>Nawat is the Indigenous language of El Salvador with the clearest continuing community of speakers and the most visible language-revitalization movement.</p>
+  <p>It remains critically endangered. The number of fluent traditional speakers is very small, and the language is no longer being passed naturally from one generation to the next in many families. At the same time, community-led initiatives, educational programs, and new learners are helping expand its use.</p>
+  <p>Language revitalization is about more than preserving vocabulary. It involves creating opportunities for people to speak, listen, read, teach, and pass the language on. It also means supporting the communities for whom the language carries personal, cultural, and historical significance.</p>
+  <p>The census figure of 1,135 people reporting knowledge of Náhuat reflects both traditional speakers and newer learners. It is an encouraging indication of continuing interest, but it should not be confused with the number of fully fluent speakers.</p>
+  <p>Nawat is endangered, but it is not extinct. Its future depends on sustained community involvement, intergenerational learning, and the resources available to those working to keep it alive.</p>
+
+  <h3>Potón / Lenca: A Language on the Edge of Loss</h3>
+  <p>Potón is the name commonly associated with the historical Lenca language of El Salvador.</p>
+  <p>The language is generally considered extinct or dormant as a naturally transmitted community language, although its precise status can be difficult to establish. Some linguistic and historical accounts document surviving knowledge, remembered words, and efforts to recover or teach aspects of the language.</p>
+  <p>The 2024 census recorded 32 people reporting knowledge of Potón. That figure does not establish how many are fluent speakers, whether the language is used conversationally, or whether it is being transmitted naturally to children.</p>
+  <p>This is why different sources may describe Potón as extinct, critically endangered, or undergoing recovery. Those labels can reflect different definitions of what it means for a language to remain alive.</p>
+  <p>Whatever terminology is used, Lenca identity continues in El Salvador. The language's decline does not erase the people, their history, or their cultural heritage.</p>
+
+  <h3>Pisbi / Cacaopera: Preserving a Language After Its Decline</h3>
+  <p>Pisbi, also known in linguistic literature as Cacaopera, is associated with the Kakawira people of eastern El Salvador.</p>
+  <p>The language is generally considered extinct or dormant as a community language, meaning it is no longer widely spoken or passed down through ordinary family life. Historical documentation and community-based cultural work remain important for preserving what is known about it.</p>
+  <p>The 2024 census recorded 24 people reporting knowledge of Pisbi. As with Potón, this figure does not necessarily represent 24 fluent speakers or a continuously functioning speech community.</p>
+  <p>Even when a language is no longer used in everyday conversation, efforts to document its vocabulary, grammar, stories, and pronunciation can help preserve linguistic knowledge for future generations. Such efforts can also support community members who wish to reconnect with their linguistic heritage.</p>
+
+  <h3>Maya Ch’orti’: A Living Language Across the Border</h3>
+  <p>Ch’orti’ belongs to the Mayan language family and continues to be spoken by Maya Ch’orti’ communities, particularly in Guatemala.</p>
+  <p>Within El Salvador, the language is generally considered no longer to be spoken as a living community language. However, it would be inaccurate to describe Ch’orti’ as extinct everywhere.</p>
+  <p>Its continued existence in neighboring countries is important to understanding the wider Indigenous history of the region. Modern national borders do not always align with the historical territories, relationships, or linguistic communities of Indigenous peoples.</p>
+
+  <h3>Maya Poqomam: A Living Language with a Different Geographic Center</h3>
+  <p>Poqomam is another Mayan language with a continuing speech community, particularly in Guatemala.</p>
+  <p>Although Maya Poqomam heritage is represented among people identifying as Indigenous in El Salvador, the language is generally considered no longer to be spoken as a continuing community language within the country.</p>
+  <p>This distinction between a language's regional survival and its local disappearance helps provide a more accurate picture of Central America's linguistic history.</p>
+
+  <h3>Other Languages No Longer Spoken in El Salvador</h3>
+  <p>Historical sources identify additional Indigenous languages once associated with the territory of present-day El Salvador. These include Xinca, Mangue or Chorotega, and Alagüilac, alongside the historical Lenca and Cacaopera languages.</p>
+  <p>Their documentation and classification vary, and the precise boundaries of some historical language communities remain uncertain.</p>
+  <p>For clarity, it is useful to distinguish between languages that have become extinct everywhere and languages that are no longer spoken in El Salvador but survive elsewhere.</p>
+  <ul>
+    <li><b>Lenca (Potón):</b> Generally considered extinct or dormant as a community language in El Salvador, with limited reported knowledge and recovery efforts.</li>
+    <li><b>Cacaopera (Pisbi):</b> Generally considered extinct or dormant as a community language, although some knowledge is reported and preservation efforts continue.</li>
+    <li><b>Ch’orti’:</b> No longer spoken as a continuing community language in El Salvador, but still spoken in Guatemala.</li>
+    <li><b>Poqomam:</b> No longer spoken as a continuing community language in El Salvador, but still spoken in Guatemala.</li>
+    <li><b>Xinca:</b> No longer spoken as a continuing community language in El Salvador; Xinca language revitalization efforts have taken place in Guatemala.</li>
+    <li><b>Mangue / Chorotega:</b> Generally considered extinct as a language, with no established living community of speakers.</li>
+    <li><b>Alagüilac:</b> Known primarily through historical linguistic records and generally considered extinct.</li>
+  </ul>
+  <p>The status of a language can be complicated by differences in documentation, definitions of fluency, and the distinction between traditional native speakers and people who have learned a language later in life. Where evidence is incomplete, it is more accurate to describe a language as generally considered extinct or no longer spoken as a community language than to make absolute claims about the complete absence of knowledge.</p>
+</section>
+
+<section class="rt-sec">
+  <h2>What Does It Mean for a Language to Be Extinct?</h2>
+  <p>A language is generally considered extinct when there are no living speakers who can use it as a functioning language. However, the practical boundaries between extinction, dormancy, and extreme endangerment are not always clear.</p>
+  <p>A language may have a small number of remembered words, surviving recordings, written materials, or people who are learning it from historical sources. These forms of knowledge are important, but they do not necessarily mean that the language still has a naturally functioning community of speakers.</p>
+  <p>Similarly, a language can be endangered without being extinct. It may have fluent speakers but no longer be learned by children in the home. In such cases, revitalization efforts can help create new opportunities for transmission and use.</p>
+  <p>This is why the status of Nawat differs from that of Potón or Pisbi, even though all three face serious challenges.</p>
+  <p>The loss of a language is not the same as the disappearance of its people. A community can retain its identity, history, and traditions long after its ancestral language has ceased to be spoken in daily life.</p>
+</section>
+
+<section class="rt-sec">
+  <h2>How Indigenous Languages Shaped Salvadoran Spanish</h2>
+  <p>One of the most accessible ways to explore Indigenous influence is through the words people use every day.</p>
+  <p>Salvadoran Spanish contains vocabulary with roots in Nawat and related Indigenous languages. These words may refer to food, plants, animals, landscapes, objects, personal characteristics, or familiar expressions. Some are shared across Central America or have entered wider Spanish usage; others are especially associated with Salvadoran speech.</p>
+  <p>Linguists often use the term <i>loanword</i> for a word adopted from another language. In Spanish, <i>nahuatismo</i> refers to a word or linguistic feature derived from Nahuatl or the wider Nahuan linguistic tradition. The term <i>Nawatism</i> may be used more specifically when discussing words from Salvadoran Nawat, although the terminology is not always consistent.</p>
+  <p>For this glossary, the phrase <i>Nawat roots</i> is a useful, accessible label for words that can be connected to Salvadoran Nawat. Where the precise origin is uncertain, or where a word may have passed through another language, it is important to distinguish a documented etymology from a possible connection.</p>
+</section>
+
+<section class="rt-sec">
+  <h2>What Kinds of Words Have Indigenous Roots?</h2>
+
+  <h3>Place names (topónimos)</h3>
+  <p>Names of towns, regions, rivers, and other geographical features can preserve traces of Indigenous languages. Names such as Cuscatlán and Sonsonate are often discussed in connection with Nahuan linguistic heritage.</p>
+  <p>Place names can carry layers of history, reflecting how communities understood their surroundings and how names changed through centuries of use.</p>
+
+  <h3>Food and agriculture</h3>
+  <p>Words connected to traditional foods, crops, and preparation methods can reveal the history of agriculture and cultural exchange across Mesoamerica. Maize, beans, squash, and cacao were important to Indigenous foodways long before Spanish colonization.</p>
+  <p>The names of particular foods and ingredients may preserve Indigenous vocabulary, although each word's specific origin should be examined individually.</p>
+
+  <h3>Plants, animals, and the natural world</h3>
+  <p>Indigenous languages contain detailed vocabularies for local environments, including plants, animals, and natural features. Words preserved in Salvadoran Spanish can offer glimpses into longstanding relationships between people and the landscapes around them.</p>
+
+  <h3>Everyday words and expressions</h3>
+  <p>Perhaps the most surprising examples are words that seem completely ordinary. A term may be used by Salvadorans who do not speak Nawat fluently and who may not realize it has an Indigenous linguistic history.</p>
+  <p>This is one reason a glossary can be so valuable: it makes visible the connections that everyday speech can hide.</p>
+</section>
+
+<section class="rt-sec">
+  <h2>Exploring the Words: What Does “Nawat Roots” Mean?</h2>
+  <p>When a word is labeled as having Nawat roots, the label indicates a linguistic connection that deserves to be explored. It does not necessarily mean that the word has remained unchanged since its earliest use.</p>
+  <p>Words travel. They change pronunciation, take on new meanings, enter other languages, and develop regional variations. Some words in Salvadoran Spanish may have passed through Mexican Spanish or other regional varieties before becoming established in El Salvador.</p>
+  <p>For that reason, word histories can be more complicated than a simple one-to-one translation.</p>
+  <p>A careful etymology asks several questions:</p>
+  <ul>
+    <li>What is the earliest documented form of the word?</li>
+    <li>Is there a corresponding word in Nawat or another related language?</li>
+    <li>Does the meaning match the modern Salvadoran usage?</li>
+    <li>Has the word changed in pronunciation or meaning over time?</li>
+    <li>Is the proposed origin supported by linguistic sources, or is it a popular explanation?</li>
+  </ul>
+  <p>Not every proposed Indigenous origin is equally well documented. Some explanations are supported by dictionaries and linguistic research; others come from oral tradition or popular theories that may be difficult to verify.</p>
+  <p>Both linguistic scholarship and community knowledge can be valuable, but they answer different kinds of questions. Where uncertainty remains, acknowledging it is part of telling a word's story honestly.</p>
+</section>
+
+<section class="rt-sec">
+  <h2>A Note on Language, Identity, and Respect</h2>
+  <p>Language is closely connected to identity, but it does not define identity on its own. A Salvadoran may have Indigenous ancestry without speaking Nawat, just as a Nawat learner may develop a meaningful relationship with the language without being Indigenous.</p>
+  <p>Historical language loss should not be mistaken for the disappearance of Indigenous peoples. Nor should the presence of Indigenous words in Spanish be taken as proof that Indigenous cultures exist only in the past.</p>
+  <p>Indigenous communities are diverse, contemporary, and living. Their members may hold different views about terminology, cultural practices, language learning, and how their histories should be represented.</p>
+  <p>As you explore this glossary, the goal is not to claim ownership over these words or to reduce complex histories to a list of definitions. It is to recognize the linguistic heritage they carry, learn from the sources and communities that preserve it, and approach Salvadoran language and culture with curiosity and respect.</p>
+</section>
+
+<section class="rt-sec">
+  <h2>Continue Exploring</h2>
+  <p>The Salvadoranismos glossary is an invitation to look more closely at the language that surrounds us. A familiar word can become a starting point for discovering a town's history, a traditional food, a plant's name, or a connection to a language that has endured through centuries of change.</p>
+  <p>As you explore the entries, consider not only what each word means today, but also what its history might reveal about the people, places, and traditions connected to it.</p>
+  <p>Every word has a story. Some carry centuries of history in just a few syllables.</p>
+  <p>By learning about the Indigenous roots of Salvadoran Spanish, we can better appreciate the depth of El Salvador's linguistic heritage and the communities who continue to carry it forward.</p>
+</section>
+
+<section class="rt-sec">
+  <h2>Further Reading &amp; Learning</h2>
+  <p>The following resources offer additional information about Indigenous peoples, Nawat, language loss, and revitalization in El Salvador.</p>
+  <ul>
+    <li><a href="https://censo2024.bcr.gob.sv/">El Salvador's 2024 Population and Housing Census</a> — Official census resources, including information about Indigenous self-identification and language knowledge.</li>
+    <li><a href="https://scm.oas.org/pdfs/2025/CIDH/IA2024_5_SLV_EN.pdf">Inter-American Commission on Human Rights: Annual Report 2024, El Salvador</a> — Information on Indigenous peoples, language speakers, census findings, and Indigenous rights.</li>
+    <li><a href="https://nahuat.com/en/about">The Nahuat Language of El Salvador</a> — An accessible introduction to Nawat, its history, naming, and linguistic characteristics.</li>
+    <li><a href="https://www.cambridge.org/core/journals/journal-of-the-international-phonetic-association/article/asymmetrical-stop-inventory-of-witzapan-nawat/470612C4CD93096576B86BB89AC465BB">The Asymmetrical Stop Inventory of Witzapan Nawat</a> — A scholarly linguistic study of Nawat pronunciation and its place within the Nahuan languages.</li>
+    <li><a href="https://minorityrights.org/communities/indigenous-peoples-2/">Minority Rights Group: Indigenous Peoples in El Salvador</a> — Background on Indigenous communities, regional histories, and cultural continuity.</li>
+    <li><a href="https://www.culturalsurvival.org/">Cultural Survival</a> — Resources and reporting on Indigenous rights, language preservation, and community-led cultural initiatives.</li>
+  </ul>
+  <p>These resources provide starting points for further learning. Whenever possible, seek out materials created by Indigenous Salvadorans, Nawat speakers, teachers, and community organizations, whose knowledge and perspectives are essential to understanding this living heritage.</p>
+</section>
+</template>
   <main id="view"></main>
 </div>
 <div id="foot">
@@ -498,6 +801,7 @@ body.on-front #foot{max-width:none;padding:0 16px 40px}
   <p class="copy">Issues, suggestions or corrections / Problemas, sugerencias o correcciones: <a href="mailto:salvadorenismos@gmail.com">salvadorenismos@gmail.com</a></p>
 </div>
 
+<button class="totop" id="totop" aria-label="Back to top / Volver arriba" title="Back to top / Volver arriba" hidden><svg viewBox="0 0 12 12" aria-hidden="true"><path fill="currentColor" d="M6 1 L11 6 L8 6 L8 11 L4 11 L4 6 L1 6 Z"/></svg></button>
 <script>
 /* ==== DATA: built from words.csv + verbs.csv by build.py.
    Edit those spreadsheets, not this block — anything typed here is
@@ -1682,7 +1986,53 @@ const MERCADO=[
   {id:"tecomate", art:"tecomate"},
   {id:"tepezcuintle", art:"tepezcuintle"},
   {id:"tunco", art:"tunco"},
-  {id:"zanate", art:"zanate"}
+  {id:"zanate", art:"zanate"},
+  {id:"cipote", art:"cipotes"},
+  {id:"guisquil", art:"guisquil"},
+  {id:"jocote", art:"jocote"},
+  {id:"pashte", art:"pashte"},
+  {id:"chipilin", art:"chipilin"},
+  {id:"milpa", art:"milpa"},
+  {id:"chapulin", art:"chapulin"},
+  {id:"curtido", art:"curtido"},
+  {id:"loroco", art:"loroco"},
+  {id:"chan", art:"chan"},
+  {id:"atol-de-elote", art:"atol_de_elote"},
+  {id:"conacaste", art:"conacaste"},
+  {id:"morro", art:"morro_arbol"},
+  {id:"morro", art:"morro_semillas"},
+  {id:"chilamate", art:"chilamate"},
+  {id:"madrecacao", art:"madre_cacao"},
+  {id:"pito", art:"pito"},
+  {id:"zapote", art:"zapote"},
+  {id:"nance", art:"nance"},
+  {id:"paterna", art:"paterna"},
+  {id:"pacaya", art:"pacaya"},
+  {id:"pipian", art:"pipian"},
+  {id:"achiote", art:"achiote"},
+  {id:"bestia", art:"bestia"},
+  {id:"tacuacin", art:"tacuacin"},
+  {id:"cusuco", art:"cusuco"},
+  {id:"chacuatete", art:"chacuatete"},
+  {id:"masacuata", art:"masacuata"},
+  {id:"curil", art:"curil"},
+  {id:"punche", art:"punche"},
+  {id:"jute", art:"jute"},
+  {id:"pepesca", art:"pepesca"},
+  {id:"guapote", art:"guapote"},
+  {id:"riguas", art:"riguas"},
+  {id:"panes-con-pollo", art:"panes_con_pollo"},
+  {id:"sopa-de-gallina-india", art:"sopa_de_gallina"},
+  {id:"sopa-de-pata", art:"sopa_de_pata"},
+  {id:"platanos-fritos", art:"plátanos fritos con crema"},
+  {id:"yuca-frita", art:"yuca_frita"},
+  {id:"elote-loco", art:"elote_loco"},
+  {id:"semita", art:"semita"},
+  {id:"salpores", art:"salpores"},
+  {id:"empanadas-de-platano", art:"empanadas de plátano"},
+  {id:"chilate", art:"chilate"},
+  {id:"chocolate", art:"chocolate"},
+  {id:"gallo", art:"gallo"}
 ];
 function mercadoItems(){
   return MERCADO.map(function(m){
@@ -1694,6 +2044,7 @@ function missingMercado(){
   return MERCADO.filter(function(m){
     return !WORDS.some(function(x){return x.id===m.id})}).map(function(m){return m.id});
 }
+const MERCADO_ROUND = 15;   /* pictures per round */
 let mercado=null;
 
 /* The scene across the top of Palabras and the Mercado. The canasta paces
@@ -1768,7 +2119,8 @@ function renderMercado(){
          vary which picture comes up. */
       const seen={}, round=[];
       shuffle(pool).forEach(function(m){ if(!seen[m.id]){seen[m.id]=1; round.push(m)} });
-      mercado={items:round,i:0,score:0,answered:null,streak:0,best:0};
+      /* Each round is a fresh random set of MERCADO_ROUND pictures from the whole market. */
+      mercado={items:round.slice(0,MERCADO_ROUND),i:0,score:0,answered:null,streak:0,best:0};
       renderMercado();
     };
     return;
@@ -2691,8 +3043,9 @@ function juego(screen, lvl){
 }
 
 /* ============ SHELL ============ */
-const TABS=[["palabras","Glossary/Glosario"],["vos","Voseo"],["practica","Practice/Práctica"],
-  ["mercado","Market Game/Juego de mercado"],["juego","Pupusa Game/Juego de pupusas"]];
+const TABS=[["palabras","Glossary/Glosario"],["vos","Voseo"],["raices","Indigenous Roots/Raíces indígenas"],
+  ["practica","Practice/Práctica"],["mercado","Market Game/Juego de mercado"],
+  ["juego","Pupusa Game/Juego de pupusas"]];
 /* The menu lists Home (the front page) and then every section. */
 const MENU=[["bienvenidos","Home/Bienvenidos"]].concat(TABS);
 function renderMenu(){
@@ -2705,6 +3058,13 @@ document.getElementById("menu").onchange=function(e){
   const sel=e.currentTarget; tap(); buzz(8); sel.blur();
   location.hash="#"+sel.value;
 };
+/* The Indigenous Roots page is written once, in the <template id="raices">
+   above, and copied into the view each time it is opened. */
+function renderRaices(){
+  const tpl=document.getElementById("raices");
+  view.innerHTML="";
+  view.appendChild(tpl.content.cloneNode(true));
+}
 function render(){
   /* The game owns a canvas, a keyboard and a loop of music. Leaving the tab
      has to put all three down, or it keeps running behind the glossary. */
@@ -2714,6 +3074,7 @@ function render(){
   else if(tab==="vos") renderVos();
   else if(tab==="mercado") renderMercado();
   else if(tab==="juego") renderJuego();
+  else if(tab==="raices") renderRaices();
   else renderPractica();
   scrollTo(0,0);
 }
@@ -2747,11 +3108,22 @@ function route(){
   const t=tabFromHash();
   document.body.classList.toggle("on-front", !t);
   document.getElementById("menu").value = t || "bienvenidos";
+  updateTop();
   if(!t){ gameStop(); return }
   tab=t;
   render();
 }
 addEventListener("hashchange",route);
+/* Back to top: shown on the long pages (Home, Glossary, Voseo, Indigenous
+   Roots) and only after the reader has moved down the page. */
+const TOP_PAGES=["palabras","vos","raices"];
+const totop=document.getElementById("totop");
+function updateTop(){
+  const longPage=document.body.classList.contains("on-front")||TOP_PAGES.indexOf(tab)>-1;
+  totop.hidden=!(longPage&&scrollY>400);
+}
+totop.onclick=function(){ tap(); scrollTo({top:0,behavior:"smooth"}); };
+addEventListener("scroll",updateTop,{passive:true});
 renderMenu();
 route();
 
