@@ -1,9 +1,15 @@
 /* Service worker: keeps the app working with no signal.
    Bump CACHE when you publish changes, so phones pick them up. */
-const CACHE = "salvadorenismos-v100";
+const CACHE = "salvadorenismos-v102";
 const ASSETS = [
   "./",
   "index.html",
+  "glossary.html",
+  "voseo.html",
+  "indigenous-roots.html",
+  "practice.html",
+  "market-game.html",
+  "pupusa-game.html",
   "backdrop.png",
   "backdrop_playa.png",
   "manifest.webmanifest",
